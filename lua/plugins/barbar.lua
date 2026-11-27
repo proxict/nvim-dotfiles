@@ -27,6 +27,15 @@ return {
         vim.keymap.set('n', '<A-8>', '<Cmd>BufferGoto 8<CR>', opts)
         vim.keymap.set('n', '<A-9>', '<Cmd>BufferGoto 9<CR>', opts)
         vim.keymap.set('n', '<A-0>', '<Cmd>BufferLast<CR>', opts)
+
+        -- make the currently selected buffer's tab bold for better contrast
+        vim.api.nvim_create_autocmd("ColorScheme", {
+            callback = function()
+                vim.api.nvim_set_hl(0, "BufferCurrent", { bold = true })
+                vim.api.nvim_set_hl(0, "BufferCurrentIndex", { bold = true })
+                vim.api.nvim_set_hl(0, "BufferInactive", { link = "Comment", default = false, })
+            end,
+        })
     end,
     opts = {
         highlight_inactive_file_icons = true,
