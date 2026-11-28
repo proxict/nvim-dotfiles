@@ -15,11 +15,15 @@ local function search_rg(options, ...)
         "--trim",
     }
 
-    -- Smart-case unless explicitly requesting case-sensitive search.
-    if not options.case_sensitive then
-        table.insert(rg_args, "--smart-case")
+    if options.ignore_case then
+        table.insert(rg_args, "--ignore-case")
     else
-        table.insert(rg_args, "--case-sensitive")
+        -- Smart-case unless explicitly requesting case-sensitive search.
+        if not options.case_sensitive then
+            table.insert(rg_args, "--smart-case")
+        else
+            table.insert(rg_args, "--case-sensitive")
+        end
     end
 
     if options.raw then
@@ -94,6 +98,18 @@ vim.api.nvim_create_user_command('Sc', function(opts)
 end, {
     nargs = '+',
 })
+
+
+-- Case-insensitive version.
+vim.api.nvim_create_user_command('Si', function(opts)
+    search_rg({
+        raw = false,
+        ignore_case = true,
+    }, unpack(opts.fargs))
+end, {
+    nargs = '+',
+})
+
 
 
 -- Raw search: arguments are passed directly to rg.
